@@ -1,6 +1,6 @@
 # Zet Playground: rapor
 
-14 Aralık 2026 · derleyici: `cekYc/zet-lang-source` v0.6.5 (`5948fc6`)
+14 Aralık 2026 · derleyici: `cekYc/zet-lang-source` v0.6.5 (`5948fc6`) ve düzeltmeleri, `main` (`fb075a0`)
 
 ## Özet
 
@@ -9,10 +9,10 @@
 - **Doğrulama, A (derleyici çıktısı):** Playground, komut satırındaki `zet-compiler` ile bayt bayt aynı. Node'da 118/118 çalıştırma (59 dosya × LF/CRLF), tarayıcının kendisinde de bütün örnekler (51/51). Ayrıntı: [KARSILASTIRMA.md](KARSILASTIRMA.md).
 - **Doğrulama, B (çalıştırma):** Yorumlayıcı ile gerçek `zet run` (`cargo run --release`) aynı girdilerle karşılaştırıldı: **31/31 program aynı** (25 normal çalışma, 2 panik, 4 rustc reddi). Tarayıcının kendisinde de 31/31. Ayrıntı: [CALISTIRMA.md](CALISTIRMA.md).
 - **Yayın:** Playground [cekYc/zet-playground](https://github.com/cekYc/zet-playground) deposunda, https://cekyc.github.io/zet-playground/ adresinde. GitHub Actions her push'ta siteyi kaynaktan derliyor, `npm test` ile doğruluyor ve sonra yayınlıyor (Bölüm 9).
-- **Derleyici değişikliği:** [cekYc/zet-lang-source](https://github.com/cekYc/zet-lang-source/tree/playground-wasm) deposunun `playground-wasm` dalında 8 commit var (Bölüm 5). Dal push edildi; `main` değişmedi.
+- **Derleyici değişikliği:** 8 commit (Bölüm 5). `playground-wasm` dalında yapıldı ve [PR #1](https://github.com/cekYc/zet-lang-source/pull/1) ile [cekYc/zet-lang-source](https://github.com/cekYc/zet-lang-source) deposunun `main` dalına birleştirildi (`fb075a0`).
   1. Ön ucu kütüphane olarak açan küçük değişiklik (3 dosya).
   2. Eray'ın onayıyla, B sırasında bulunan 7 hatanın düzeltmesi, her biri ayrı bir commit (Bölüm 4.4). v0.6.5'te Zet denetimlerinden geçen ama rustc'de derlenmeyen programlar vardı: `Util.*`, `Console.read`, `DB.log`, `HTTP.get`, `let s = m[1]`, `nondet` özyineleme, `det` fonksiyonda `Util.to_float`/`DB.log`, büyük harfli değişkende metot ve `scope` içinde değer döndüren `spawn`. `{ timeout: N }` yazımı da hiç ayrıştırılamıyordu. Bunların hepsi artık derlenip çalışıyor. Depodaki `test_all.zt` de artık derleniyor.
-  3. Sonuncusu (`scope` içinde `spawn`) onay verdiğin listede yoktu; düzeltirken buldum. Ayrı bir commit (`00f2c50`) olarak dalda duruyor.
+  3. Sonuncusu (`scope` içinde `spawn`) onay verdiğin listede yoktu; düzeltirken buldum. Ayrı bir commit (`00f2c50`); diğerleriyle birlikte `main`'e birleştirildi.
 - **Denetimlerdeki bilinçli değişiklik:** İki düzeltme taint analizinin gördüğü şeyi değiştiriyor. `{ timeout: N }` ile okunan `Console.read`/`HTTP.get` sonucu ve büyük harfli bir değişkenden metotla türetilen değer artık lekeli sayılıyor. Önceden bu kodlar ya ayrıştırılamıyor ya da taint analizinden "temiz" geçiyordu (Bölüm 5).
 
 ## 1. Bulgular
@@ -77,7 +77,7 @@ Gerekçem: playground'un amacı ziyaretçiye hiçbir şey kurmadan dili ve taint
 ```
 tarayici: CodeMirror editor ──> zet-wasm.js ──> zet_wasm.wasm
                                                  ├─ zet-runtime (lib, --no-default-features)
-                                                 │    parser · ast · analysis · codegen   (playground-wasm dali)
+                                                 │    parser · ast · analysis · codegen   (main, fb075a0)
                                                  └─ wasm/src: driver (main.rs'in akisi, sanal dosya sistemi)
                                                               locate (satir/sutun bulma)
                                                               interp (yorumlayici, B: Bolum 4)
@@ -138,7 +138,7 @@ Zet denetimlerinden geçen her program gerçekten derlenmiyor: codegen'in ürett
 ### 4.3 Doğrulama: gerçek `zet run` ile karşılaştırma
 
 `npm run run-compare` her programı iki kez çalıştırıyor:
-- **gerçek:** `playground-wasm` dalından derlenen `zet-compiler` (playground'un WASM'ıyla aynı kaynak) ve `cargo run --release`, çalışma zamanı `kaynak/zet-setup/runtime`
+- **gerçek:** `main`'den (`fb075a0`) derlenen `zet-compiler` (playground'un WASM'ıyla aynı kaynak) ve `cargo run --release`, çalışma zamanı `kaynak/zet-setup/runtime`
 - **yorumlayıcı:** tarayıcının yüklediği `web/dist/zet_wasm.wasm`
 
 İkisine de aynı stdin ve argümanlar veriliyor. Durum (ok/panic/rustc), stdout ve stderr bayt bayt karşılaştırılıyor. Programlar:
@@ -161,7 +161,7 @@ Sunucu başlatan örnekler (`backend_test*`, `web_app`) gerçek tarafta sonsuza 
 
 ### 4.4 B sırasında bulunan derleyici hataları (v0.6.5) ve düzeltmeleri
 
-İlk sekizinin düzeltmesi `playground-wasm` dalında, her biri ayrı commit. Testleri `testler/calisma/` altında.
+İlk sekizinin düzeltmesi ayrı birer commit; `playground-wasm` dalında yapıldı ve `main`'e birleştirildi. Testleri `testler/calisma/` altında.
 
 1. **Noktalı çağrılar derlenmiyordu** (`5f03dee`). codegen `call Util.now()` için `Util.now()` yazıyordu; doğrusu `Util::now()` (E0599). `Util.to_int`, `Console.read`, `DB.log`, `HTTP.get` de aynıydı. Test: `t19`.
 2. **`{ timeout: N }` yazımı hiç ayrıştırılamıyordu** (`9eadbb2`). `parse_primary` düz çağrıyı önce deniyordu; `call X.y()` kısmı alınınca `{ timeout... }` artakalıyor ve sözdizimi hatası çıkıyordu. Sıra değiştirildi. Yazım böylece ilk kez kullanılabilir oldu. Bu yüzden taint analizi de güncellendi: bu yazımla çağrılan `Console.read`/`HTTP.get` de lekeli kaynak sayılıyor, yoksa sonuçları analizden "temiz" geçerdi. Test: `t24`; taint örneği: `ornekler/12`.
@@ -188,9 +188,9 @@ Sunucu başlatan örnekler (`backend_test*`, `web_app`) gerçek tarafta sonsuza 
 - **rustc denetimi tam değil.** Çalışırken yakalanan tip ve taşıma hataları yalnızca çalışan yolda bulunuyor. Rust'ın tip çıkarımı tam taklit edilmiyor: kısıtlanmamış tamsayılar Rust'ta `i32` olur, yorumlayıcıda hep `i64`; fark yalnızca 32 biti aşan, kısıtlanmamış hesaplarda görülür.
 - **Özyineleme derinliği 2000 ile sınırlı.** Gerçek programda yığın daha derin olabilir.
 
-## 5. Derleyicideki değişiklik (`playground-wasm` dalı)
+## 5. Derleyicideki değişiklik
 
-Dal GitHub'a push edildi: https://github.com/cekYc/zet-lang-source/tree/playground-wasm. `main` dalına dokunulmadı. Commit'lerde imza ya da katkıda bulunan satırı yok. `main`'in üzerinde 8 commit var:
+Değişiklikler `playground-wasm` dalında yapıldı ve [PR #1](https://github.com/cekYc/zet-lang-source/pull/1) ile `main`'e merge commit olarak birleştirildi (`fb075a0`). Merge commit, aşağıdaki commit kimliklerini koruyor. Commit'lerde imza ya da katkıda bulunan satırı yok. v0.6.5'in (`5948fc6`) üzerine gelen 8 commit:
 
 | Commit | Dosya | Değişiklik | Neden |
 |---|---|---|---|
@@ -212,13 +212,13 @@ Denetimlere etkisi: yalnızca son iki commit, ve yalnızca v0.6.5'te ya ayrışt
 ## 6. Doğrulama (A)
 
 - **Node (`npm run compare`):**
-  - Referans `zet-compiler`, playground'un WASM'ıyla aynı kaynaktan, `playground-wasm` dalından (`acbf359`) derlendi.
+  - Referans `zet-compiler`, playground'un WASM'ıyla aynı commit'ten (`main`, `fb075a0`) derlendi.
   - Her `.zt` dosyası CLI'da çalıştırıldı. CLI'nin cargo'ya ulaşmaması için PATH'te cargo bırakılmadı; böylece CLI derleme aşamasından sonra duruyor ama `app.rs`'i yine de yazıyor.
   - Aynı baytlar, tarayıcının yüklediği `web/dist/zet_wasm.wasm` ile derlendi.
   - stdout, stderr ve üretilen Rust kodu bayt bayt karşılaştırıldı: **118/118 aynı.**
   - Kapsam: `zet-lang-source` (17 dosya), `zet-setup` (6), `ornekler` (12) ve `testler/calisma` (24), her biri LF ve CRLF satır sonlarıyla.
 - **Tarayıcı ("CLI ile doğrula" düğmesi):** Seçicideki 51 örnek tarayıcıda derlendi ve CLI çıktısıyla karşılaştırıldı: **51/51 aynı.**
-- **Değiştirilmemiş v0.6.5 ile:** Aynı karşılaştırma değiştirilmemiş `main` dalından (`5948fc6`) derlenen CLI ile de çalıştırıldı (`ZET_CLI=... node scripts/compare.mjs`). Amaç, dalın v0.6.5'ten tam olarak nerede ayrıldığını görmek.
+- **Değiştirilmemiş v0.6.5 ile:** Aynı karşılaştırma değiştirilmemiş v0.6.5'ten (`5948fc6`, birleştirmeden önceki `main`) derlenen CLI ile de çalıştırıldı (`ZET_CLI=... node scripts/compare.mjs`). Amaç, dalın v0.6.5'ten tam olarak nerede ayrıldığını görmek.
   - **Tanılama (stdout ve stderr):** 118 çalıştırmanın 114'ünde aynı. Farklı olan 4'ü, `{ timeout: N }` kullanan iki dosyanın (`ornekler/12`, `t24`) LF ve CRLF halleri. v0.6.5 ikisinde de sözdizimi hatası veriyor. Dal ise `ornekler/12`'de taint hatasını, `t24`'te "hata yok" sonucunu veriyor.
   - **Üretilen Rust kodu:** İki CLI'nin yazdığı `app.rs`'ler 29 dosyada satır satır karşılaştırıldı (`t24`'ün v0.6.5'te kodu yok). 282 farklı satırın her biri bir düzeltmeye bağlanıyor, açıklanamayan fark yok:
     - 58 satır: çalışma zamanı başlangıcında `log`/`to_float` (dosya başına 2)
@@ -228,7 +228,7 @@ Denetimlere etkisi: yalnızca son iki commit, ve yalnızca v0.6.5'te ya ayrışt
     - 8 satır: `Box::pin`
     - 1 satır: `t22`'deki `Ad.trim().await` → `Ad.trim()`
     - geri kalanı bunların eski halleri
-- **Dalın kendi CLI'ı:** `playground-wasm` dalı varsayılan özelliklerle derleniyor. Derlemede yalnızca `app.rs`'te önceden var olan bir uyarı çıkıyor (`unnecessary trailing semicolon`).
+- **Düzeltmelerle CLI:** Derleyici varsayılan özelliklerle derleniyor. Derlemede yalnızca `app.rs`'te önceden var olan bir uyarı çıkıyor (`unnecessary trailing semicolon`).
 - **Tek normalleştirme:** Modül bulunamadığında CLI mutlak yolu ve işletim sisteminin hata metnini yazıyor. Playground'da gerçek dosya sistemi olmadığı için yalnızca bu iki parça karşılaştırmadan önce normalleştiriliyor.
 
 ## 7. Ne çalışıyor, ne çalışmıyor
@@ -255,7 +255,7 @@ Denetimlere etkisi: yalnızca son iki commit, ve yalnızca v0.6.5'te ya ayrışt
 
 ## 8. Sonraki adımlar (önerilen)
 
-1. **Düzeltmeleri `main`'e almak.** `playground-wasm` dalı push edildi ama `main`'e birleştirilmedi. 7 düzeltme commit'i (`5f03dee`..`acbf359`) playground'dan bağımsız; ayrı ayrı alınabilirler. PR yalnızca senin onayınla.
+1. **Yeni sürüm.** Düzeltmeler [PR #1](https://github.com/cekYc/zet-lang-source/pull/1) ile `main`'de. Bunları bir sürüm etiketiyle (ör. v0.6.6) yayınlamak senin kararın.
 2. **Derleyiciye (isteğe bağlı, playground'dan bağımsız):**
    - AST'ye konum (span) eklemek. Bu hem LSP'yi gerçek konumlara kavuşturur hem de playground'daki konum bulma katmanını gereksiz kılar.
    - `validate ... fail:` dalını parser'a eklemek ya da DOCS ile örneği düzeltmek.
@@ -264,7 +264,7 @@ Denetimlere etkisi: yalnızca son iki commit, ve yalnızca v0.6.5'te ya ayrışt
 
 ## 9. Yayın
 
-- **Depo:** [cekYc/zet-playground](https://github.com/cekYc/zet-playground), public, lisans CC BY-NC-SA 4.0 (derleyiciyle aynı). Derleyici (`playground-wasm` dalı, `acbf359`) ve `zet-setup` alt modül olarak bağlı; böylece site her zaman sabitlenmiş derleyici sürümünden derleniyor.
+- **Depo:** [cekYc/zet-playground](https://github.com/cekYc/zet-playground), public, lisans CC BY-NC-SA 4.0 (derleyiciyle aynı). Derleyici (`main`, `fb075a0`) ve `zet-setup` alt modül olarak bağlı; böylece site her zaman sabitlenmiş derleyici commit'inden derleniyor. Derleyici `main`'i ilerlediğinde `git submodule update --remote kaynak/zet-lang-source` ile güncellenir.
 - **Site:** https://cekyc.github.io/zet-playground/ (GitHub Pages). Sunucu yok: WASM, örnekler ve beklenen çıktılar statik dosya.
 - **Derleme ve doğrulama (`.github/workflows/pages.yml`):** Her push'ta Ubuntu'da derleniyor. Önce `npm run build` WASM'ı ve arayüzü kaynaktan derliyor. Sonra `npm test` her örneği WASM ile derleyip çalıştırıyor ve sonuçları `testler/beklenen/` altındaki gerçek `zet-compiler` ve `cargo run` çıktılarıyla karşılaştırıyor. Yayın yalnızca bu adım geçerse yapılıyor. İlk çalıştırmada derleme 51/51, çalıştırma 31/31 çıktı; canlı sitedeki `#dogrula` sayfası da aynı sonucu verdi. Pull request'ler derlenip doğrulanıyor ama yayınlanmıyor.
 - **Depoda olmayanlar:** `web/dist/` (Actions yeniden derliyor) ve `zet-lang` klonu. `zet-lang`'den yalnızca site ikonu alındı (`web/src/icon.svg`).

@@ -1,8 +1,8 @@
 # Playground ile zet-compiler karsilastirmasi
 
-Uretildi: `node scripts/compare.mjs` (2026-12-14 17:34:26 UTC)
+Uretildi: `node scripts/compare.mjs` (2026-12-14 20:31:26 UTC)
 
-- CLI: `zet-compiler 0.6.5`, `~\.cache\zet-playground\target-cli\release\zet-compiler.exe` (kaynak: playground-wasm (acbf359 Buyuk harfli degiskende metot cagrisini MethodCall olarak ayristir))
+- CLI: `zet-compiler 0.6.5`, `~\.cache\zet-playground\target-cli\release\zet-compiler.exe` (kaynak: main (fb075a0 Merge pull request #1 from cekYc/playground-wasm))
 - Playground: `web/dist/zet_wasm.wasm` (tarayicinin yukledigi dosyanin aynisi), Node v24.20.0
 - Karsilastirilan: CLI'nin stdout'u ve stderr'i (cargo'yu cagirmadan onceki her sey) ve uretilen `app.rs` ile playground'un ayni ciktilari, bayt bayt.
 

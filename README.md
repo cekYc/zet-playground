@@ -59,7 +59,7 @@ npm test
 ```powershell
 npm run build:cli
 ```
-Karşılaştırma için referans `zet-compiler`'ı derler. Kaynak, playground'un WASM'ının da derlendiği `playground-wasm` dalıdır (v0.6.5 ve hata düzeltmeleri, `RAPOR.md` Bölüm 5). Değiştirilmemiş v0.6.5 ile karşılaştırmak için `npm run build:cli -- main`.
+Karşılaştırma için referans `zet-compiler`'ı derler. Kaynak, `kaynak/zet-lang-source` alt modülünün çekili olduğu commit; playground'un WASM'ı da ondan derlenir (şu an `main`: v0.6.5 ve hata düzeltmeleri, `RAPOR.md` Bölüm 5). Değiştirilmemiş v0.6.5 ile karşılaştırmak için `npm run build:cli -- v0.6.5`.
 
 ```powershell
 npm run compare
@@ -86,7 +86,7 @@ Büyük çıktılar depo klasöründe değil, `~/.cache/zet-playground` altında
 
 | Yol | İçerik |
 |---|---|
-| `kaynak/` | Alt modüller: `zet-lang-source` (`playground-wasm` dalı, playground'un derlendiği derleyici) ve `zet-setup` (örnekler ve gerçek çalıştırma için çalışma zamanı) |
+| `kaynak/` | Alt modüller: `zet-lang-source` (`main` dalı, playground'un derlendiği derleyici) ve `zet-setup` (örnekler ve gerçek çalıştırma için çalışma zamanı) |
 | `wasm/` | Rust sarmalayıcısı (`zet-wasm`). Derleyiciyi kütüphane olarak kullanır, C ABI ile dışa açılır (wasm-bindgen yok). `interp.rs`: yorumlayıcı. |
 | `web/src/` | Arayüz: `main.js`, `zet-lang.js` (dil ve tema), `zet-wasm.js` (yükleyici; tarayıcı ve Node'da aynı), `run-worker.js` (çalıştırma iş parçacığı), `dogrula.js` (karşılaştırma; tarayıcı ve `npm test` aynı kodu kullanır) |
 | `web/dist/` | Derlenmiş statik site (`npm run build` üretir, depoda yok) |
@@ -97,7 +97,7 @@ Büyük çıktılar depo klasöründe değil, `~/.cache/zet-playground` altında
 
 ## Derleyicide yapılan değişiklik
 
-Değişiklikler [cekYc/zet-lang-source](https://github.com/cekYc/zet-lang-source/tree/playground-wasm) deposunun `playground-wasm` dalında; `main` dalı değişmedi. Ayrıntılar [RAPOR.md](RAPOR.md)'de.
+Değişiklikler [cekYc/zet-lang-source](https://github.com/cekYc/zet-lang-source) deposunda. `playground-wasm` dalında yapıldı ve [PR #1](https://github.com/cekYc/zet-lang-source/pull/1) ile `main`'e birleştirildi (`fb075a0`). Ayrıntılar [RAPOR.md](RAPOR.md)'de.
 
 1. **`Cargo.toml`**
    - tokio, reqwest, axum, sqlx, tower-lsp ve tower-http, varsayılan olarak açık `cli` özelliğinin arkasına alındı.
