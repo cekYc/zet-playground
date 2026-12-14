@@ -261,3 +261,12 @@ Denetimlere etkisi: yalnızca son iki commit, ve yalnızca v0.6.5'te ya ayrışt
    - `validate ... fail:` dalını parser'a eklemek ya da DOCS ile örneği düzeltmek.
    - Modüllerde kalan kaynak kontrolü eklemek.
 3. **zet-lang sitesine ekleme:** Playground artık GitHub Pages'te; zet-lang sitesinden bağlantı verilebilir. Sitenin içinde olsun istenirse `web/dist` statik olduğu için Next.js'te `public/playground/` altına eklenebilir. Bunu ancak senin onayınla yaparım.
+
+## 9. Yayın
+
+- **Depo:** [cekYc/zet-playground](https://github.com/cekYc/zet-playground), public, lisans CC BY-NC-SA 4.0 (derleyiciyle aynı). Derleyici (`playground-wasm` dalı, `acbf359`) ve `zet-setup` alt modül olarak bağlı; böylece site her zaman sabitlenmiş derleyici sürümünden derleniyor.
+- **Site:** https://cekyc.github.io/zet-playground/ (GitHub Pages). Sunucu yok: WASM, örnekler ve beklenen çıktılar statik dosya.
+- **Derleme ve doğrulama (`.github/workflows/pages.yml`):** Her push'ta Ubuntu'da derleniyor. Önce `npm run build` WASM'ı ve arayüzü kaynaktan derliyor. Sonra `npm test` her örneği WASM ile derleyip çalıştırıyor ve sonuçları `testler/beklenen/` altındaki gerçek `zet-compiler` ve `cargo run` çıktılarıyla karşılaştırıyor. Yayın yalnızca bu adım geçerse yapılıyor. İlk çalıştırmada derleme 51/51, çalıştırma 31/31 çıktı; canlı sitedeki `#dogrula` sayfası da aynı sonucu verdi. Pull request'ler derlenip doğrulanıyor ama yayınlanmıyor.
+- **Depoda olmayanlar:** `web/dist/` (Actions yeniden derliyor) ve `zet-lang` klonu. `zet-lang`'den yalnızca site ikonu alındı (`web/src/icon.svg`).
+- **Beklenen çıktıları yenilemek:** Derleyici değişirse alt modülü güncelle, `npm run build:cli`, `npm run compare` ve `npm run run-compare` çalıştır, `testler/beklenen/` değişikliklerini commit'le. Bunlar gerçek CLI'yi ve cargo'yu gerektirdiği için CI'da değil, yerelde çalışıyor.
+- **Lisans metinleri:** Sitedeki `app.js` CodeMirror 6 ve Lezer'i (MIT) içeriyor. Build bu paketlerin lisanslarını `ucuncu-taraf-lisanslari.txt` dosyasına yazıyor; Geist fontlarının OFL metni `fonts/OFL.txt`.
