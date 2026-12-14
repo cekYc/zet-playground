@@ -1,0 +1,21 @@
+nondet fn main() -> Void {
+    let ad = "Zet"
+    let s = "Merhaba " + ad + "!"
+    println(s)
+    println("sayi: " + 42)
+    println("ondalik: " + 1.5)
+    println("mantik: " + true)
+    println("karakter: " + 'x')
+    println("tekrar: " + ("ab" * 3))
+    let bos = ""
+    println("[" + bos + "]")
+    println("buyuk: ${s.to_uppercase()}")
+    println("uzunluk: ${s.len()}")
+    println("ic ice: ${ad}-${ad}")
+    println("kacis: \"tirnak\" \\ ters")
+    println("unicode: çğışöü ÇĞİŞÖÜ")
+    print("satir ")
+    print("sonu yok")
+    println()
+    println("esit mi: ${ad == "Zet"} ${ad < "Zat"}")
+}

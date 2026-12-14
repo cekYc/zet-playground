@@ -1,0 +1,5 @@
+// Her Zet programinda bir `main` fonksiyonu olmali.
+
+det fn yardimci(n: i64) -> i64 {
+    return n + 1
+}

@@ -1,0 +1,7 @@
+nondet fn main() -> Void {
+    let n = 3
+    match n {
+        1 => { println("bir") }
+        3 => { println("uc") }
+    }
+}

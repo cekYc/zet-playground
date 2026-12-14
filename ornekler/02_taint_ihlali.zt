@@ -1,0 +1,8 @@
+// Taint analizi: IHLAL.
+// Kullanicidan gelen veri dogrulanmadan ekrana yaziliyor.
+// Derleyici bunu derleme sirasinda yakalar.
+
+nondet fn main() -> Void {
+    let ad = call input("Adiniz: ")
+    println("Merhaba, " + ad)
+}

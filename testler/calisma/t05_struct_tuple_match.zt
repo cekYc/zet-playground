@@ -1,0 +1,47 @@
+struct Nokta {
+    x: i64,
+    y: i64
+}
+
+struct Kisi {
+    ad: String,
+    yas: i64
+}
+
+det fn uzaklik(p: Nokta) -> i64 {
+    return p.x * p.x + p.y * p.y
+}
+
+det fn sinif(n: i64) -> String {
+    match n {
+        0 => { return "sifir" }
+        1 => { return "bir" }
+        _ => { return "cok" }
+    }
+}
+
+nondet fn main() -> Void {
+    let p = Nokta { y: 4, x: 3 }
+    println("p = (${p.x}, ${p.y}) uzaklik2 = ${uzaklik(p)}")
+    let k = Kisi { ad: "Ada", yas: 36 }
+    println(k.ad + " " + k.yas)
+    let t = (1, "iki", 3.5)
+    println("t = ${t.0} ${t.1} ${t.2}")
+    println(sinif(0) + " " + sinif(1) + " " + sinif(7))
+    let c = 'z'
+    match c {
+        'a' => { println("a harfi") }
+        'z' => { println("z harfi") }
+        _ => { println("baska") }
+    }
+    let b = true
+    match b {
+        true => { println("dogru") }
+        false => { println("yanlis") }
+    }
+    let kelime = "zet"
+    match kelime {
+        "rust" => { println("rust") }
+        diger => { println("baglanan: " + diger) }
+    }
+}

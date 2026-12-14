@@ -1,0 +1,14 @@
+// Kapsam analizi: `spawn` yalnizca bir `scope` blogu icinde kullanilabilir.
+// Boylece zombi surecler derleme sirasinda engellenir.
+
+nondet fn is_yap(n: i64) -> Void {
+    println("Is: ${n}")
+}
+
+nondet fn main() -> Void {
+    scope isler {
+        spawn is_yap(1)
+        spawn is_yap(2)
+    }
+    spawn is_yap(3)
+}

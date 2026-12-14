@@ -1,0 +1,4 @@
+nondet fn main() -> Void {
+    let Ad = "  Zet  "
+    println("[" + Ad.trim() + "]")
+}

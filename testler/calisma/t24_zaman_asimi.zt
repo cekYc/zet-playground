@@ -1,0 +1,16 @@
+nondet fn main() -> Void {
+    let t1 = call Util.now() { timeout: 100 }
+    let sayi = call Util.to_int(" 41 ") { timeout: 50 }
+    println("sayi + 1: ${sayi + 1}")
+    let f = call Util.to_float(2.5) { timeout: 50 }
+    println("ondalik: ${f}")
+    call DB.log("zaman asimli kayit") { timeout: 50 }
+    let ad = call Console.read("Adiniz") { timeout: 5000 }
+    validate ad {
+        success: {
+            println("Merhaba, " + ad)
+        }
+    }
+    let t2 = call Util.now() { timeout: 100 }
+    println("Gecen sure: ${t2 - t1} ms")
+}

@@ -1,0 +1,10 @@
+nondet fn say(n: i64) -> Void {
+    if n > 0 {
+        println("n = ${n}")
+        say(n - 1)
+    }
+}
+
+nondet fn main() -> Void {
+    say(3)
+}

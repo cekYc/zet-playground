@@ -1,0 +1,31 @@
+nondet fn geri_say(n: i64) -> i64 {
+    if n <= 0 {
+        return 0
+    }
+    println("n = ${n}")
+    return n + geri_say(n - 1)
+}
+
+nondet fn tek_mi(n: i64) -> bool {
+    if n == 0 {
+        return false
+    }
+    return cift_mi(n - 1)
+}
+
+nondet fn cift_mi(n: i64) -> bool {
+    if n == 0 {
+        return true
+    }
+    return tek_mi(n - 1)
+}
+
+nondet fn main() -> Void {
+    let t = geri_say(3)
+    println("toplam = ${t}")
+    println("7 tek mi: ${tek_mi(7)}")
+    scope islem {
+        spawn geri_say(2)
+    }
+    println("bitti")
+}

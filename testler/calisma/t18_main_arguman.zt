@@ -1,0 +1,7 @@
+nondet fn main(girdi: Untrusted) -> Void {
+    validate girdi {
+        success: {
+            println("arguman: [" + girdi + "]")
+        }
+    }
+}

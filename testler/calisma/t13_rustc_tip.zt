@@ -1,0 +1,5 @@
+nondet fn main() -> Void {
+    println("once")
+    let x = 5 + "a"
+    println(x)
+}

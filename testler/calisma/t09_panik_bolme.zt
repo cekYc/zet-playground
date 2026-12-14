@@ -1,0 +1,9 @@
+det fn bol(a: i64, b: i64) -> i64 {
+    return a / b
+}
+
+nondet fn main() -> Void {
+    println("once")
+    println("sonuc: ${bol(1, 0)}")
+    println("sonra")
+}

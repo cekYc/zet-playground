@@ -1,0 +1,22 @@
+det fn fib(n: i64) -> i64 {
+    if n < 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+det fn collatz(n: i64) -> i64 {
+    if n == 1 {
+        return 0
+    }
+    if n % 2 == 0 {
+        return 1 + collatz(n / 2)
+    } else {
+        return 1 + collatz(n * 3 + 1)
+    }
+}
+
+det fn main() -> Void {
+    println("fib(20) = ${fib(20)}")
+    println("collatz(27) = ${collatz(27)}")
+}

@@ -1,0 +1,9 @@
+// Moduller: `import a.b` dosyasi ana dosyanin klasorune gore `a/b.zt` olarak aranir.
+// Playground'da depodaki std/ modulleri (http, db, env, file) hazir bulunur.
+
+import std.env
+import yardimcilar.metin
+
+nondet fn main() -> Void {
+    println("Merhaba")
+}

@@ -1,0 +1,6 @@
+nondet fn main() -> Void {
+    let d = [1, 2, 3]
+    println("d[2] = ${d[2]}")
+    let i = d[0] + 4
+    println("d[${i}] = ${d[i]}")
+}

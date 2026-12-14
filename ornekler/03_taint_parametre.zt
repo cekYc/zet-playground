@@ -1,0 +1,17 @@
+// Taint analizi: Untrusted parametre.
+// Disaridan gelen `payload`, hesaplamada kullanilmadan once dogrulanmali.
+
+det fn kare(n: i64) -> i64 {
+    return n * n
+}
+
+nondet fn isle(payload: Untrusted) -> Void {
+    let kopya = payload            // lekeli veri kopyalanabilir, leke de tasinir
+    let sonuc = kopya + 1          // ama islemde kullanilamaz
+    println("Sonuc: ${sonuc}")
+}
+
+nondet fn main() -> Void {
+    let girdi = call input("Bir sayi: ")
+    call isle(girdi)
+}

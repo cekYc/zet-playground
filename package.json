@@ -1,0 +1,22 @@
+{
+  "name": "zet-playground",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zet dili icin tarayicida calisan playground: derleyicinin on ucu ve bir yorumlayici WASM olarak.",
+  "homepage": "https://cekyc.github.io/zet-playground/",
+  "repository": "github:cekYc/zet-playground",
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:cli": "node scripts/build-cli.mjs",
+    "compare": "node scripts/compare.mjs",
+    "check": "node scripts/zet-wasm.mjs",
+    "run-compare": "node scripts/run-compare.mjs",
+    "test": "node scripts/dogrula.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

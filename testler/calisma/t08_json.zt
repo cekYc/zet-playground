@@ -1,0 +1,11 @@
+nondet fn main() -> Void {
+    let veri = "{\"ad\":\"Zet\",\"surum\":6,\"aktif\":true,\"oran\":0.5,\"liste\":[1,2],\"ic\":{\"a\":null}}"
+    println(json(veri, "ad"))
+    println(json(veri, "surum"))
+    println(json(veri, "aktif"))
+    println(json(veri, "oran"))
+    println(json(veri, "liste"))
+    println(json(veri, "ic"))
+    println(json(veri, "yok"))
+    println(json("bozuk json", "ad"))
+}

@@ -1,0 +1,23 @@
+det fn bol_f(a: f64, b: f64) -> f64 {
+    return a / b
+}
+
+det fn yarim() -> f64 {
+    return 2.5
+}
+
+nondet fn main() -> Void {
+    println("0.1 + 0.2 = ${0.1 + 0.2}")
+    println("10.0 / 3.0 = ${10.0 / 3.0}")
+    println("3.0 = ${3.0}")
+    println("1e21 = ${1000000000000000000000.0}")
+    println("kucuk = ${0.0000001}")
+    println("bol_f(1.0, 0.0) = ${bol_f(1.0, 0.0)}")
+    println("bol_f(-1.0, 0.0) = ${bol_f(-1.0, 0.0)}")
+    println("bol_f(0.0, 0.0) = ${bol_f(0.0, 0.0)}")
+    let r = yarim()
+    println("metin: " + r)
+    println("yuvarla: ${r.round()} ${r.floor()} ${r.ceil()} ${r.sqrt()}")
+    println("negatif: ${-r} ${0.0 - 0.0}")
+    println("carpim: ${r * 4.0} kalan: ${7.5 % 2.0}")
+}

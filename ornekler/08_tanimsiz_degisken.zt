@@ -1,0 +1,14 @@
+// Kapsam analizi: tanimsiz degisken.
+
+det fn alan(r: i64) -> i64 {
+    let pi_yaklasik = 3
+    if r > 0 {
+        let kare = r * r
+        return pi_yaklasik * kare
+    }
+    return kare
+}
+
+nondet fn main() -> Void {
+    println("Alan: " + alan(2))
+}

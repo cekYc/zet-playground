@@ -1,0 +1,27 @@
+nondet fn main() -> Void {
+    let ad = call input("Adiniz: ")
+    validate ad {
+        success: {
+            println("Merhaba, [${ad}]")
+        }
+    }
+    let bos = call input("Bos girdi: ")
+    validate bos {
+        success: {
+            println("buraya gelmemeli: " + bos)
+        }
+    }
+    let sayi = call inputln("Bir sayi:")
+    validate sayi {
+        success: {
+            println("sayi metni: " + sayi + " (uzunluk ${sayi.len()})")
+        }
+    }
+    let son = call input("Girdi bitti mi: ")
+    validate son {
+        success: {
+            println("son: " + son)
+        }
+    }
+    println("bitti")
+}

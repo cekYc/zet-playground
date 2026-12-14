@@ -1,0 +1,5 @@
+nondet fn main() -> Void {
+    const LIMIT = 10
+    LIMIT = 20
+    println("limit: ${LIMIT}")
+}

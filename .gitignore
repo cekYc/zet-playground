@@ -1,0 +1,6 @@
+# Derleme ciktilari: `npm run build` uretir, GitHub Actions Pages icin yeniden derler.
+web/dist/
+node_modules/
+target/
+.zet/
+*.log

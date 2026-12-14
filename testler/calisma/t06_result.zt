@@ -1,0 +1,21 @@
+nondet fn bol(a: i64, b: i64) -> i64! {
+    if b == 0 {
+        return error("sifira bolme")
+    }
+    return a / b
+}
+
+nondet fn zincir(a: i64, b: i64) -> i64! {
+    let ilk = bol(a, b)?
+    let ikinci = bol(ilk, 2)?
+    return ikinci + 1
+}
+
+nondet fn main() -> Void {
+    let x = bol(10, 2) catch 0
+    let y = bol(10, 0) catch -1
+    println("x = ${x}, y = ${y}")
+    let z = zincir(40, 2) catch 999
+    let w = zincir(40, 0) catch 999
+    println("z = ${z}, w = ${w}")
+}

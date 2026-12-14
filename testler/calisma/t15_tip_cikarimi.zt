@@ -1,0 +1,10 @@
+nondet fn main() -> Void {
+    let x = 5
+    let y = x + 1
+    println("y = ${y}")
+    let toplam = 0
+    for i in 0..4 {
+        toplam = toplam + i
+    }
+    println("toplam = ${toplam}")
+}

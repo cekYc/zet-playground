@@ -1,0 +1,11 @@
+// Taint analizi: zaten temiz olan veriyi dogrulamak.
+// `validate` yalnizca lekeli (Untrusted) veri icin anlamlidir.
+
+nondet fn main() -> Void {
+    let sabit = "Zet"
+    validate sabit {
+        success: {
+            println(sabit)
+        }
+    }
+}

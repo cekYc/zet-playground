@@ -1,0 +1,12 @@
+det fn yarim(s: String) -> f64 {
+    return Util.to_float(s) / 2.0
+}
+
+det fn kaydet(mesaj: String) -> Void {
+    DB.log(mesaj)
+}
+
+nondet fn main() -> Void {
+    println("yarim: ${yarim("3.0")}")
+    kaydet("det fonksiyondan kayit")
+}

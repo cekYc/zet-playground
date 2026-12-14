@@ -1,0 +1,24 @@
+Zet Playground
+Copyright (c) 2026 cekYc
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The playground is built on the Zet compiler (https://github.com/cekYc/zet-lang-source),
+which is licensed under the same terms, and is shared under the same license.
+
+You may freely use, modify, and distribute this software for non-commercial purposes.
+
+RESTRICTIONS:
+1. COMMERCIAL USE IS PROHIBITED: You may not sell this software or its derivatives, or incorporate it into a commercial product.
+2. ATTRIBUTION: The original author (cekYc) must be credited.
+3. SHARE ALIKE: If you modify this code, you must share it under the same license.
+
+LEGAL NOTICE (NO WARRANTY):
+THIS SOFTWARE IS PROVIDED "AS IS". THE AUTHORS MAKE NO WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. THE AUTHORS SHALL NOT BE HELD RESPONSIBLE FOR ANY DAMAGE, DATA LOSS, OR SYSTEM ERRORS ARISING FROM THE USE OF THE SOFTWARE. THE RISK IS ENTIRELY UP TO THE USER.
+BY USING OR DISTRIBUTING THIS SOFTWARE, YOU AGREE TO THE TERMS OF THIS LICENSE.
+
+THIRD-PARTY COMPONENTS:
+The built site bundles CodeMirror 6 and Lezer (MIT License) and the Geist and Geist Mono
+fonts (SIL Open Font License 1.1). Their license texts are written to the built site as
+ucuncu-taraf-lisanslari.txt and fonts/OFL.txt by `npm run build`.

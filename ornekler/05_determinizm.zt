@@ -1,0 +1,17 @@
+// Determinizm analizi.
+// `det` fonksiyonlar yalnizca CPU ve RAM kullanir: I/O ya da
+// nondeterministic cagri yapamaz.
+
+det fn topla(a: i64, b: i64) -> i64 {
+    return a + b
+}
+
+det fn zamanli_topla(a: i64) -> i64 {
+    let simdi = call Util.now()
+    return a + simdi
+}
+
+nondet fn main() -> Void {
+    println("Toplam: " + topla(2, 3))
+    println("Zamanli: " + zamanli_topla(1))
+}

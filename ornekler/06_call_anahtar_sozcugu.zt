@@ -1,0 +1,11 @@
+// Determinizm analizi: `call` anahtar sozcugu yalnizca I/O (nondet)
+// cagrilari icindir. Saf bir fonksiyona `call` eklemek hatadir.
+
+det fn kare(n: i64) -> i64 {
+    return n * n
+}
+
+nondet fn main() -> Void {
+    let k = call kare(7)
+    println("Kare: ${k}")
+}

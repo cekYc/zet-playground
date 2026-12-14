@@ -1,0 +1,13 @@
+// Taint analizi: dogru kullanim.
+// input() ile gelen veri Untrusted (lekeli) dogar. `validate` blogunun
+// success kapsaminda temizlenmis kabul edilir ve guvenle kullanilabilir.
+
+nondet fn main() -> Void {
+    let ad = call input("Adiniz: ")
+
+    validate ad {
+        success: {
+            println("Merhaba, ${ad}!")
+        }
+    }
+}

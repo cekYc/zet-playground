@@ -1,0 +1,7 @@
+[submodule "kaynak/zet-lang-source"]
+	path = kaynak/zet-lang-source
+	url = https://github.com/cekYc/zet-lang-source.git
+	branch = playground-wasm
+[submodule "kaynak/zet-setup"]
+	path = kaynak/zet-setup
+	url = https://github.com/cekYc/zet-setup.git

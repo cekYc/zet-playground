@@ -1,0 +1,19 @@
+{
+  "name": "zet-playground-web",
+  "private": true,
+  "description": "Yalnizca derleme icin. Bu paketler scripts/build.mjs tarafindan OneDrive disindaki onbellege kurulur.",
+  "type": "module",
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.18.0",
+    "@codemirror/commands": "^6.7.0",
+    "@codemirror/lang-rust": "^6.0.1",
+    "@codemirror/language": "^6.10.0",
+    "@codemirror/lint": "^6.8.0",
+    "@codemirror/search": "^6.5.0",
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.34.0",
+    "@lezer/highlight": "^1.2.0",
+    "esbuild": "^0.24.0",
+    "geist": "^1.3.0"
+  }
+}

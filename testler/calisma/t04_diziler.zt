@@ -1,0 +1,73 @@
+struct Nokta {
+    x: i64,
+    ad: String,
+}
+
+det fn toplam(d: Array<i64>) -> i64 {
+    let t = 0
+    for i in 0..d.len() {
+        t = t + d[i]
+    }
+    return t
+}
+
+nondet fn main() -> Void {
+    let d = [3, 1, 4, 1, 5]
+    d.push(9)
+    d[0] = 10
+    d[1] += 6
+    println("d[0]=${d[0]} d[1]=${d[1]} d[5]=${d[5]} uzunluk=${d.len()}")
+    println("toplam = ${toplam(d)}")
+
+    let m = [[1, 2], [3, 4]]
+    let satir = m[1]
+    satir[0] = 30
+    println("m[1][0] = ${m[1][0]}, satir[0] = ${satir[0]}")
+    m[0].push(5)
+    println("m[0] uzunluk = ${m[0].len()}, m[0][2] = ${m[0][2]}")
+
+    let isimler = ["Ada", "Zet"]
+    let ilk = isimler[0]
+    let selam = "Merhaba " + isimler[1]
+    println(ilk + " / " + selam + " / " + isimler[0])
+
+    let noktalar = [Nokta { x: 1, ad: "A" }, Nokta { x: 2, ad: "B" }]
+    let n = noktalar[1]
+    let ad = noktalar[0].ad
+    println("n.x = ${n.x}, ad = " + ad + ", noktalar[1].ad = " + noktalar[1].ad)
+
+    for i in 0..10 by 3 {
+        print("${i} ")
+    }
+    println()
+    for i in 5..0 by -2 {
+        print("${i} ")
+    }
+    println()
+
+    let n = 0
+    while n < 100 {
+        n = n + 1
+        if n % 2 == 0 {
+            continue
+        }
+        if n > 9 {
+            break
+        }
+        print("${n} ")
+    }
+    println()
+
+    for i in 0..3 {
+        for j in 0..3 {
+            if j == 1 {
+                continue
+            }
+            if i == 2 {
+                break
+            }
+            print("(${i},${j})")
+        }
+    }
+    println()
+}

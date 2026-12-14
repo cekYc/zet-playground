@@ -1,0 +1,8 @@
+// Taint analizi: zaman asimli okuma da lekeli kaynaktir.
+// `{ timeout: N }` ile cagrilan Console.read ve HTTP.get de Untrusted dondurur.
+// Derleyici bunu derleme sirasinda yakalar.
+
+nondet fn main() -> Void {
+    let sehir = call Console.read("Sehir") { timeout: 5000 }
+    println("Hava durumu: " + sehir)
+}

@@ -1,0 +1,66 @@
+# Her push'ta siteyi kaynaktan derler, gercek zet-compiler ciktilariyla karsilastirir
+# (npm test) ve main dalindaysa GitHub Pages'e yayinlar. Pull request'lerde yalnizca
+# derler ve dogrular.
+name: Derle, dogrula, yayinla
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Rust wasm32 hedefi
+        run: rustup target add wasm32-unknown-unknown
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/zet-playground
+          key: zet-${{ runner.os }}-${{ hashFiles('wasm/Cargo.lock', 'web/package-lock.json') }}
+          restore-keys: zet-${{ runner.os }}-
+
+      - name: Derle (WASM ve arayuz)
+        run: npm run build
+
+      - name: Dogrula (gercek CLI ciktilariyla karsilastir)
+        run: npm test
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: web/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

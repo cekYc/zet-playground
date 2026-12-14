@@ -1,0 +1,13 @@
+nondet fn is_yap(n: i64) -> Void {
+    println("is ${n}")
+}
+
+nondet fn main() -> Void {
+    println("basla")
+    scope isler {
+        spawn is_yap(1)
+        spawn is_yap(2)
+        spawn is_yap(3)
+    }
+    println("bitti")
+}

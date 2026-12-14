@@ -1,0 +1,12 @@
+// Sozdizimi hatasi: CLI yalnizca ayristirmanin durdugu ust duzey ogeyi
+// (fonksiyonun basini) gosterir. Playground ayrica hatali satiri tahmin eder.
+
+det fn topla(a: i64, b: i64) -> i64 {
+    return a + b
+}
+
+nondet fn main() -> Void {
+    let x = topla(1, 2)
+    let y = (x + 3
+    println("y = ${y}")
+}

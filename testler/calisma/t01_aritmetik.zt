@@ -1,0 +1,41 @@
+det fn topla(a: i64, b: i64) -> i64 {
+    return a + b
+}
+
+det fn cikar(a: i64, b: i64) -> i64 {
+    return a - b
+}
+
+det fn carp(a: i64, b: i64) -> i64 {
+    return a * b
+}
+
+det fn bol(a: i64, b: i64) -> i64 {
+    return a / b
+}
+
+det fn kalan(a: i64, b: i64) -> i64 {
+    return a % b
+}
+
+nondet fn main() -> Void {
+    println("topla: ${topla(40, 2)}")
+    let buyuk = topla(9223372036854775807, 0)
+    println("buyuk + 1 (sarmalar): ${topla(buyuk, 1)}")
+    println("kucuk - 1 (sarmalar): ${cikar(-9223372036854775807, 2)}")
+    println("carpim tasmasi: ${carp(4611686018427387904, 4)}")
+    println("bol(-7, 2) = ${bol(-7, 2)}")
+    println("kalan(-7, 2) = ${kalan(-7, 2)}")
+    println("kaydirma: ${1 << 3}, ${-16 >> 2}")
+    println("bitler: ${6 & 3}, ${6 | 3}, ${6 ^ 3}")
+    println("degil: ${!5}")
+    let x = topla(10, 0)
+    x += 5
+    x -= 3
+    x *= 2
+    x /= 4
+    x %= 4
+    println("x = ${x}")
+    println("karsilastirma: ${3 < 5} ${3 >= 5} ${2 == 2} ${2 != 2}")
+    println("mantik: ${true && false} ${true || false} ${!true}")
+}

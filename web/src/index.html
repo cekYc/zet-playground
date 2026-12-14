@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zet Playground</title>
+  <meta name="description" content="Zet kodunu tarayıcıda yaz; derleyicinin taint, determinizm ve kapsam denetimlerini anında gör.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="loading">
+  <div class="glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" title="Zet Playground">
+      <img src="icon.svg" alt="" width="26" height="26">
+      <span class="logo">Zet</span>
+      <span class="badge">Playground</span>
+    </a>
+    <div class="controls">
+      <label class="field">
+        <span class="field-label">Örnek</span>
+        <select id="example" aria-label="Örnek dosya"></select>
+      </label>
+      <button id="reset" class="ghost" title="Seçili örneği orijinal haline döndür">Sıfırla</button>
+      <label class="toggle" title="CLI ilk hatada durur. Açıkken playground diğer fonksiyonları da denetler.">
+        <input type="checkbox" id="all-errors"><span>Tüm hatalar</span>
+      </label>
+      <button id="compile" class="ghost" title="Derle (Ctrl+Enter). Yazarken de otomatik derlenir.">Derle <kbd>Ctrl ↵</kbd></button>
+      <button id="run" class="primary" title="Programı tarayıcıdaki yorumlayıcıyla çalıştır (Ctrl+Shift+Enter)">▶ Çalıştır <kbd>Ctrl ⇧ ↵</kbd></button>
+    </div>
+    <div class="meta" id="version">derleyici yükleniyor…</div>
+  </header>
+
+  <main class="layout">
+    <section class="pane editor-pane" aria-label="Editör">
+      <div class="pane-head">
+        <div class="tabs" id="file-tabs"></div>
+        <div class="example-note" id="example-note"></div>
+      </div>
+      <div id="editor" class="editor"></div>
+    </section>
+
+    <section class="pane output-pane" aria-label="Derleyici çıktısı">
+      <div class="pane-head">
+        <nav class="tabs" role="tablist">
+          <button class="otab active" data-tab="diag">Denetimler <span class="count" id="diag-count"></span></button>
+          <button class="otab" data-tab="run">Çıktı <span class="count" id="run-badge"></span></button>
+          <button class="otab" data-tab="cli">CLI çıktısı</button>
+          <button class="otab" data-tab="rust">Üretilen Rust</button>
+          <button class="otab" data-tab="fns">Fonksiyonlar</button>
+          <button class="otab" data-tab="ast">AST</button>
+        </nav>
+      </div>
+      <div class="out-wrap">
+        <div class="out" id="out-diag"></div>
+        <div class="out run" id="out-run" hidden>
+          <div class="run-io">
+            <label class="io-field">
+              <span>Program girdisi <span class="muted">(her satır bir <code>input()</code> çağrısına gider; bitince boş satır okunur)</span></span>
+              <textarea id="stdin" rows="3" spellcheck="false" placeholder="Örneğin:&#10;Eray&#10;42"></textarea>
+            </label>
+            <label class="io-field" id="args-field" hidden>
+              <span>Program argümanları <span class="muted">(<code>main(girdi: Untrusted)</code> bunları alır)</span></span>
+              <input id="args" type="text" spellcheck="false" placeholder="merhaba dunya">
+            </label>
+          </div>
+          <div class="run-status" id="run-status"></div>
+          <div class="term run-term" id="run-term"><div class="tl comment"># ▶ Çalıştır'a bas. Program tarayıcıda, Zet yorumlayıcısıyla çalışır.</div></div>
+          <p class="muted run-note">Yorumlayıcı, <code>zet run</code>'ın ürettiği Rust programının davranışını taklit eder
+          (çıktı biçimi, <code>--release</code> taşma kuralları, panik mesajları). Farklar: <code>spawn</code> edilen işler sırayla çalışır;
+          <code>__rust__</code>, <code>HTTP.get</code> ve sunucular çalışmaz. Doğrulama: <code>npm run run-compare</code> → CALISTIRMA.md.</p>
+        </div>
+        <div class="out" id="out-cli" hidden></div>
+        <div class="out rust" id="out-rust" hidden>
+          <div class="rust-bar"><span id="rust-meta" class="muted"></span><button id="rust-copy" class="ghost small">Kopyala</button></div>
+          <div id="rust-empty" class="muted pad">Rust kodu yalnızca tüm denetimler geçtiğinde üretilir (CLI ile aynı).</div>
+          <div id="rust-view" class="rust-view"></div>
+        </div>
+        <div class="out" id="out-fns" hidden></div>
+        <pre class="out ast" id="out-ast" hidden></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <div id="status-left"><span class="dot"></span>Yükleniyor…</div>
+    <div class="status-right"><span id="status-right" class="muted"></span><button id="verify" class="ghost small" hidden title="Tüm örnekleri bu tarayıcıda derleyip komut satırı derleyicisinin çıktısıyla karşılaştır">CLI ile doğrula</button></div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

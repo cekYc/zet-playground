@@ -1,0 +1,18 @@
+nondet fn main() -> Void {
+    let t1 = call Util.now()
+    let sayi = call Util.to_int(" 42 ")
+    println("sayi + 1: ${sayi + 1}")
+    let bozuk = call Util.to_int("abc")
+    println("bozuk: ${bozuk}")
+    let f = Util.to_float("2.5")
+    println("ondalik * 2: ${f * 2.0}")
+    DB.log("kayit yazildi")
+    let ad = call Console.read("Adiniz")
+    validate ad {
+        success: {
+            println("Merhaba, " + ad)
+        }
+    }
+    let t2 = call Util.now()
+    println("Gecen sure: ${t2 - t1} ms")
+}
